@@ -1,5 +1,6 @@
 
 #Import libraries
+import click
 import pandas as pd
 from sqlalchemy import create_engine
 
@@ -49,22 +50,17 @@ parse_dates = [
 
 
 
-def run():
-    #Parameters data date period to be ingested
-    year = 2021
-    month = 1
-
-    #Parameters for the Postgres database connection
-    pg_user = 'root'
-    pg_pass = 'root'
-    pg_host = 'localhost'
-    pg_port = 5432
-    pg_db = 'ny_taxi'
-
-    chunksize = 100000
-
-    target_table = 'yellow_taxi_data'
-
+@click.command()
+@click.option('--year', default=2021, type=click.IntRange(min=1), show_default=True)
+@click.option('--month', default=1, type=click.IntRange(1, 12), show_default=True)
+@click.option('--pg-user', default='root', show_default=True)
+@click.option('--pg-pass', default='root', show_default=True)
+@click.option('--pg-host', default='localhost', show_default=True)
+@click.option('--pg-port', default=5432, type=click.IntRange(1, 65535), show_default=True)
+@click.option('--pg-db', default='ny_taxi', show_default=True)
+@click.option('--chunksize', default=100000, type=click.IntRange(min=1), show_default=True)
+@click.option('--target-table', default='yellow_taxi_data', show_default=True)
+def run(year, month, pg_user, pg_pass, pg_host, pg_port, pg_db, chunksize, target_table):
     prefix = 'https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow/'
     url = f'{prefix}/yellow_tripdata_{year}-{month:02d}.csv.gz'
 
