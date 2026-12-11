@@ -22,14 +22,41 @@ uv run python ingest_data.py \
 
 
 docker run -it --rm \
+  --network=pipeline_default \
   taxi_ingest:v001 \
-  --network=pg-network \
     --pg-user=root \
     --pg-pass=root \
-    --pg-host=localhost \
+    --pg-host=pgdatabase \
     --pg-port=5432 \
     --pg-db=ny_taxi \
     --target-table=yellow_taxi_trips_2021_1 \
-    --year=2021 \
-    --month=1 \
     --chunksize=100000
+
+
+#run pgAdmin on the same network
+docker run -it \
+  -e PGADMIN_DEFAULT_EMAIL="admin@admin.com" \
+  -e PGADMIN_DEFAULT_PASSWORD="root" \
+  -v pgadmin_data:/var/lib/pgadmin \
+  -p 8085:80 \
+  --network=pg-network \
+  --name pgadmin \
+  dpage/pgadmin4
+
+
+
+#For docker compose 
+# Start both containers
+docker compose up -d
+
+# Check running containers
+docker compose ps
+
+# View logs
+docker compose logs
+
+# Stop containers
+docker compose down
+
+# Stop containers and remove volumes (deletes persisted data)
+docker compose down -v
