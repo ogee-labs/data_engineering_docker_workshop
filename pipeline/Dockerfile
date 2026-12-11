@@ -6,8 +6,8 @@ ENV PATH="/app/.venv/bin:$PATH"
 COPY pyproject.toml .python-version uv.lock ./
 RUN uv sync --locked --no-install-project
 
-COPY pipeline.py pipeline.py
-ENTRYPOINT ["python", "pipeline.py"]
+COPY ingest_data.py .
+ENTRYPOINT ["python", "ingest_data.py"]
 # ENTRYPOINT ["uv", "run", "--no-sync", "python", "pipeline.py"]
 
 
