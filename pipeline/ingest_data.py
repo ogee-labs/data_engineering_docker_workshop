@@ -4,6 +4,8 @@ import pandas as pd
 from sqlalchemy import create_engine
 
 #install tqdm progress viewer
+# tqdm is a library that allows you to add a progress bar to your loops in Python. 
+# as it provides visual feedback on the progress of the operation. 
 # get_ipython().system('uv add tqdm')
 from tqdm.auto import tqdm
 
